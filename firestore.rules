@@ -1,0 +1,105 @@
+// GİRİŞİM KULÜBÜ için Firestore kuralları.
+// Firebase Console → Firestore Database → Rules sekmesine yapıştırıp "Publish" deyin.
+// Başka kulüplerin Firebase projelerine (MUN, Tarım, Scrabble vb.) BU DOSYAYI YAPIŞTIRMAYIN.
+// Bu kurallar yalnızca BKV_USE_AUTH = true olan index.html ile (Firebase Authentication) çalışır.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.token.email.lower(); }
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(me()))
+        && get(/databases/$(database)/documents/users/$(me())).data.role == 'admin';
+    }
+
+    // Misafir olmayan (yönetici / üye) kullanıcı
+    function isMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(me()))
+        && get(/databases/$(database)/documents/users/$(me())).data.role != 'guest';
+    }
+
+    // ---- Girişim modülleri (gr_ önekli koleksiyonlar) ----
+    // Okuma: giriş yapan herkes. Yazma: yalnızca misafir olmayanlar.
+    // Silme: yönetici veya kaydı oluşturan. Puanlar: yalnızca puanı veren veya yönetici değiştirir.
+    match /gr_fikirler/{id} {
+      allow read: if signedIn();
+      allow create: if isMember() && request.resource.data.byEmail == me();
+      allow update: if isMember();
+      allow delete: if isAdmin() || (isMember() && resource.data.byEmail == me());
+    }
+    match /gr_kasa/{id} {
+      allow read: if signedIn();
+      allow create: if isMember() && request.resource.data.byEmail == me();
+      allow update: if isAdmin() || (isMember() && resource.data.byEmail == me());
+      allow delete: if isAdmin() || (isMember() && resource.data.byEmail == me());
+    }
+    match /gr_urunler/{id} {
+      allow read: if signedIn();
+      allow create: if isMember() && request.resource.data.byEmail == me();
+      allow update: if isMember();
+      allow delete: if isAdmin() || (isMember() && resource.data.byEmail == me());
+    }
+    match /gr_pitch/{id} {
+      allow read: if signedIn();
+      allow create: if isMember() && request.resource.data.byEmail == me();
+      allow update: if isAdmin() || (isMember() && resource.data.byEmail == me());
+      allow delete: if isAdmin() || (isMember() && resource.data.byEmail == me());
+    }
+    match /gr_puan/{id} {
+      allow read: if signedIn();
+      allow create: if isMember() && request.resource.data.byEmail == me();
+      allow update: if isAdmin() || (isMember() && resource.data.byEmail == me());
+      allow delete: if isAdmin() || (isMember() && resource.data.byEmail == me());
+    }
+
+    // Üyeler: giriş yapan herkes listeyi okuyabilir (şifre alanı artık yok).
+    // Rol / görev / e-posta değişikliği yalnızca yönetici yapabilir.
+    match /users/{id} {
+      allow read: if signedIn();
+      allow create: if isAdmin() || (signedIn() && id == me() && request.resource.data.role == 'guest');
+      allow update: if isAdmin() || (signedIn() && id == me()
+                        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'userType', 'email']));
+      allow delete: if isAdmin();
+    }
+
+    // Eagle Ai sohbet anahtarı: yalnızca sahibi okuyup yazabilir
+    match /user_secrets/{id} {
+      allow read, write: if signedIn() && id == me();
+    }
+
+    // Sistem ayarları (duyuru şeridi, saat kısıtlaması, Eagle Ai ayarları ve bilgi tabanı):
+    // herkes okur, yalnızca yönetici yazar.
+    // Not: "cutoff" belgesi yoksa ilk yönetici girişinde otomatik oluşur; misafir istemcisinin
+    // oluşturma denemesi reddedilir (yalnızca konsolda hata satırı olarak görünür).
+    match /system_settings/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Yoklama: yalnızca yönetici kaydeder (uygulamada da öyle), herkes okuyabilir.
+    match /attendance/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Cihaz günlüğü: belge kimliği "e-posta__cihazKimliği". Herkes yalnızca kendi kaydını yazar/okur,
+    // tüm listeyi okumak ve silmek yalnızca yöneticide.
+    match /device_logs/{id} {
+      allow get: if signedIn() && (isAdmin() || id.split('__')[0] == me());
+      allow list: if isAdmin();
+      allow create, update: if signedIn() && id.split('__')[0] == me();
+      allow delete: if isAdmin();
+    }
+
+    // Diğer tüm koleksiyonlar: giriş yapmış kullanıcılar (ilk aşama; sonra koleksiyon koleksiyon sıkılaştırılabilir)
+    match /{col}/{docId} {
+      allow read, write: if signedIn() && !(col in ['users', 'user_secrets', 'system_settings', 'attendance', 'device_logs', 'gr_fikirler', 'gr_kasa', 'gr_urunler', 'gr_pitch', 'gr_puan']);
+    }
+    match /{col}/{docId}/{sub=**} {
+      allow read, write: if signedIn() && !(col in ['users', 'user_secrets', 'system_settings', 'attendance', 'device_logs', 'gr_fikirler', 'gr_kasa', 'gr_urunler', 'gr_pitch', 'gr_puan']);
+    }
+  }
+}
