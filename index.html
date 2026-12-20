@@ -3821,6 +3821,19 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
         .gr-neg { color: #c62828; font-weight: 800; }
         .gr-empty { padding: 18px; text-align: center; color: #78909c; font-weight: 700; }
     </style>
+    <style id="sz-styles">
+        .gr-canvas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+        .gr-box { padding: 12px; border-radius: 16px; background: rgba(255,255,255,0.85); border: 1px solid rgba(2,136,209,0.22); box-shadow: 0 3px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 6px; }
+        .gr-box h4 { margin: 0; font-size: 14px; font-weight: 800; color: #01579b; }
+        .gr-box small { color: #607d8b; font-weight: 600; font-size: 11.5px; }
+        .gr-box textarea { width: 100%; min-height: 92px; resize: vertical; box-sizing: border-box; }
+        .gr-box.done { border-color: #81c784; }
+        .sz-task { padding: 14px; border-radius: 16px; background: rgba(255,255,255,0.82); border: 1px solid rgba(2,136,209,0.2); margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .sz-task.kapali { opacity: .65; }
+        .sz-task h4 { margin: 0; font-size: 15px; font-weight: 800; color: #01579b; }
+        .sz-me td { background: rgba(255, 245, 157, 0.35); }
+        .sz-comment { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.85); border: 1px solid rgba(2,136,209,0.18); margin-bottom: 8px; }
+    </style>
 </head>
 <body>
 
@@ -4512,7 +4525,7 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
             }
 
             // Yazan metin
-            var el = ls.querySelector('.lg-type'), words = ['Fikir Bankası', 'Gelir-Gider', 'Ürün & Stok', 'Pitch & Mentor', 'Eagle Ai Asistanı'];
+            var el = ls.querySelector('.lg-type'), words = ['Sezon & Sıralama', 'İş Modeli Tuvali', 'Fikir Bankası', 'Gelir-Gider', 'Ürün & Stok', 'Pitch & Mentor', 'Eagle Ai Asistanı'];
             if (el && reduce) el.textContent = words[0];
             else if (el) {
                 var wi = 0, ci = 0, del = false;
@@ -4674,6 +4687,8 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
         <nav class="tabs modern-tabs" id="main-tabs-container">
             <button class="tab-btn active" id="tab-btn-dashboard" onclick="openTab('tab-dashboard', this)"><span class="tab-icon">📋</span> <span class="tab-text">Anasayfa</span></button>
             <button class="tab-btn" id="tab-btn-student-portal" onclick="openTab('tab-student-portal', this); loadStudentPortalData();"><span class="tab-icon" id="portal-tab-icon">👑</span> <span class="tab-text" id="portal-tab-text">Yönetim İşlemleri</span></button>
+            <button class="tab-btn" id="tab-btn-gr-sezon" onclick="openTab('tab-gr-sezon', this)"><span class="tab-icon">🏁</span> <span class="tab-text">Sezon &amp; Sıralama</span></button>
+            <button class="tab-btn" id="tab-btn-gr-tuval" onclick="openTab('tab-gr-tuval', this)"><span class="tab-icon">🧩</span> <span class="tab-text">İş Modeli Tuvali</span></button>
             <button class="tab-btn" id="tab-btn-gr-fikir" onclick="openTab('tab-gr-fikir', this)"><span class="tab-icon">💡</span> <span class="tab-text">Fikir Bankası</span></button>
             <button class="tab-btn" id="tab-btn-gr-kasa" onclick="openTab('tab-gr-kasa', this)"><span class="tab-icon">💰</span> <span class="tab-text">Gelir-Gider</span></button>
             <button class="tab-btn" id="tab-btn-gr-urun" onclick="openTab('tab-gr-urun', this)"><span class="tab-icon">📦</span> <span class="tab-text">Ürün &amp; Stok</span></button>
@@ -4705,6 +4720,12 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
                             <span class="sidebar-hide-on-collapse" id="portal-sidebar-text">Yönetim İşlemleri</span>
                         </div>
                         <span id="sidebar-msg-badge" class="sidebar-hide-on-collapse" style="background: #0284c7; color: white; font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 10px;">0</span>
+                    </button>
+                    <button onclick="openTab('tab-gr-sezon', this)" class="nav-link" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; text-align: left; transition: all 0.2s;">
+                        <span style="font-size: 17px;">🏁</span> <span class="sidebar-hide-on-collapse">Sezon &amp; Sıralama</span>
+                    </button>
+                    <button onclick="openTab('tab-gr-tuval', this)" class="nav-link" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; text-align: left; transition: all 0.2s;">
+                        <span style="font-size: 17px;">🧩</span> <span class="sidebar-hide-on-collapse">İş Modeli Tuvali</span>
                     </button>
                     <button onclick="openTab('tab-gr-fikir', this)" class="nav-link" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; text-align: left; transition: all 0.2s;">
                         <span style="font-size: 17px;">💡</span> <span class="sidebar-hide-on-collapse">Fikir Bankası</span>
@@ -4750,6 +4771,78 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
             
             <!-- TAB 3: BOKASHI (YENİLENEN KAPSAMLI BİYO-KOMPOST İSTASYONU) -->
             <!-- ===================== GİRİŞİM KULÜBÜ MODÜLLERİ ===================== -->
+
+            <!-- ===================== GİRİŞİM SEZONU & İŞ MODELİ TUVALİ ===================== -->
+
+            <!-- 🏁 SEZON: Takımlar, haftalık görevler, canlı sıralama -->
+            <div id="tab-gr-sezon" class="tab-content">
+                <div class="gr-wrap">
+                    <div class="gr-stats">
+                        <div class="gr-stat"><span class="gr-stat-icon">🏢</span><div><b id="sz-s-takim">0</b><small>Mini Şirket</small></div></div>
+                        <div class="gr-stat"><span class="gr-stat-icon">📋</span><div><b id="sz-s-gorev">0</b><small>Açık Görev</small></div></div>
+                        <div class="gr-stat"><span class="gr-stat-icon">⏳</span><div><b id="sz-s-bekleyen">0</b><small>Onay Bekleyen Teslim</small></div></div>
+                        <div class="gr-stat"><span class="gr-stat-icon">🏆</span><div><b id="sz-s-lider" style="font-size:16px">-</b><small>Sıralamada 1.</small></div></div>
+                    </div>
+
+                    <div class="gr-card glass">
+                        <h3 class="gr-title">🏆 Canlı Sıralama</h3>
+                        <p class="gr-hint" style="margin:-6px 0 10px">Toplam puan = onaylanan görev puanları + Pitch Günü jüri ortalaması (40 üzerinden). Sanal bütçe = 10.000 ₺ başlangıç + görevlerden kazanılan sanal gelir.</p>
+                        <div id="sz-sira" style="overflow-x:auto"></div>
+                    </div>
+
+                    <div class="gr-card glass" id="sz-takimim"></div>
+
+                    <div class="gr-card glass" id="sz-admin-gorev" style="display:none">
+                        <h3 class="gr-title">🧑‍🏫 Görev Yönetimi (yönetici / mentor)</h3>
+                        <div class="gr-grid">
+                            <div><label class="gr-label">Hafta</label><input id="sz-g-hafta" type="number" min="1" max="30" class="aero-input" style="width:100%" value="1"></div>
+                            <div><label class="gr-label">Başlık</label><input id="sz-g-baslik" class="aero-input" style="width:100%" placeholder="Örn: 5 potansiyel müşteriyle görüş"></div>
+                            <div><label class="gr-label">Son Tarih</label><input id="sz-g-son" type="date" class="aero-input" style="width:100%"></div>
+                            <div><label class="gr-label">Maks. Puan</label><input id="sz-g-puan" type="number" min="1" max="100" class="aero-input" style="width:100%" value="10"></div>
+                            <div><label class="gr-label">Maks. Sanal Gelir (₺)</label><input id="sz-g-gelir" type="number" min="0" step="100" class="aero-input" style="width:100%" value="1000"></div>
+                            <div class="gr-span2"><label class="gr-label">Açıklama ve teslim şartı</label><textarea id="sz-g-aciklama" class="aero-input" rows="2" style="width:100%" placeholder="Ekipten ne bekleniyor, neyi teslim etmeli?"></textarea></div>
+                        </div>
+                        <button class="aero-btn btn-green" onclick="szGorevEkle()">➕ Görevi Yayınla</button>
+                        <button class="aero-btn" onclick="szOrnekSezon()" style="margin-left:8px">📦 Örnek 8 Haftalık Sezonu Yükle</button>
+                        <h4 class="gr-title" style="margin-top:18px">📝 Onay Bekleyen Teslimler</h4>
+                        <div id="sz-inceleme"></div>
+                    </div>
+
+                    <div class="gr-card glass">
+                        <h3 class="gr-title">📋 Haftalık Görevler</h3>
+                        <div id="sz-gorevler"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🧩 İŞ MODELİ TUVALİ -->
+            <div id="tab-gr-tuval" class="tab-content">
+                <div class="gr-wrap">
+                    <div class="gr-card glass">
+                        <h3 class="gr-title">🧩 İş Modeli Tuvali</h3>
+                        <div class="gr-row" style="margin-bottom:6px">
+                            <select id="sz-t-sec" class="aero-input" onchange="szTuvalSec()" style="min-width:220px"></select>
+                            <span class="gr-badge" id="sz-t-yuzde">%0 dolu</span>
+                            <span class="gr-meta" id="sz-t-bilgi"></span>
+                        </div>
+                        <p class="gr-hint" style="margin:0">Takımınızın fikrini tek ekranda 9 kutuyla anlatın. Mentorlar altta yorum bırakır. Başka takımların tuvallerini de okuyabilirsiniz.</p>
+                    </div>
+                    <div id="sz-t-kutular" class="gr-canvas"></div>
+                    <div class="gr-row">
+                        <button class="aero-btn btn-green" id="sz-t-kaydet" onclick="szTuvalKaydet()">💾 Tuvali Kaydet</button>
+                    </div>
+                    <div class="gr-card glass">
+                        <h3 class="gr-title">💬 Mentor ve Takım Yorumları</h3>
+                        <div id="sz-t-yorumlar"></div>
+                        <div class="gr-row" style="margin-top:10px;align-items:flex-start">
+                            <textarea id="sz-t-yorum" class="aero-input" rows="2" style="flex:1;min-width:220px" placeholder="Geri bildirim yazın: neyi netleştirmeli, neyi test etmeli?"></textarea>
+                            <button class="aero-btn btn-green" onclick="szYorumEkle()">Gönder</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================== /GİRİŞİM SEZONU ===================== -->
 
             <!-- 💡 FİKİR & PROJE BANKASI -->
             <div id="tab-gr-fikir" class="tab-content">
@@ -14539,6 +14632,336 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
                 window.grRender(key);
                 if (key === 'puan') return;
             }, err => console.error('Firestore ' + GR_COLS[key] + ' hatası:', err));
+        });
+
+        // ==========================================================
+        // 🏁 GİRİŞİM SEZONU: mini şirketler, haftalık görevler, canlı sıralama, iş modeli tuvali
+        // Koleksiyonlar: gr_takimlar, gr_gorevler, gr_teslim, gr_tuval, gr_yorum
+        // ==========================================================
+        const SZ_COLS = { takim: 'gr_takimlar', gorev: 'gr_gorevler', teslim: 'gr_teslim', tuval: 'gr_tuval', yorum: 'gr_yorum' };
+        const SZ = { takim: [], gorev: [], teslim: [], tuval: [], yorum: [] };
+        window.SZ = SZ;
+        const SZ_BASLANGIC_BUTCE = 10000;
+        const SZ_MAX_UYE = 5;
+        const SZ_KUTULAR = [
+            ['problem', '😣', 'Problem', 'Hangi problemi çözüyorsunuz? Kim, ne sıklıkla yaşıyor?'],
+            ['musteri', '🎯', 'Müşteri Segmenti', 'İlk müşteriniz kim? Yaş, ihtiyaç, nerede bulunur?'],
+            ['deger', '💎', 'Değer Önerisi', 'Neden sizi seçsinler? Tek cümleyle yazın.'],
+            ['cozum', '🛠️', 'Çözüm', 'Ürün/hizmet nedir? İlk sürümde neler var?'],
+            ['kanal', '📣', 'Kanallar', 'Müşteriye nasıl ulaşacak ve nasıl satacaksınız?'],
+            ['gelir', '💰', 'Gelir Akışları', 'Kim, neye, ne kadar öder? Fiyat nedir?'],
+            ['maliyet', '🧾', 'Maliyet Yapısı', 'Malzeme, baskı, reklam... Birim maliyet ne kadar?'],
+            ['faaliyet', '⚙️', 'Anahtar Faaliyetler', 'Bu işi yürütmek için her hafta ne yapılmalı?'],
+            ['avantaj', '🥊', 'Rakipler ve Avantajınız', 'Alternatifler neler? Sizi farklı kılan ne?']
+        ];
+        const SZ_ORNEK_SEZON = [
+            [1, 'Problem keşfi', 'En az 5 kişiyle görüşün ve yaşadıkları problemi dinleyin. Her görüşmeden bir cümlelik not ve görüşülen kişinin rolünü teslim edin.', 10, 800],
+            [2, 'Hedef müşteri profili', 'Müşteriniz kim? Yaş, ihtiyaç, nerede vakit geçiriyor? Bir "persona" yazın ve neden bu kişiyi seçtiğinizi açıklayın.', 10, 800],
+            [3, 'Çözüm ve ilk prototip', 'Çözümünüzün ilk sürümünü yapın (çizim, maket, örnek ürün veya tıklanabilir tasarım). Fotoğraf veya bağlantı ekleyin.', 15, 1500],
+            [4, 'Müşteri testi', 'Prototipi en az 5 kişiye gösterin. Ne öğrendiniz? Neyi değiştireceksiniz? Sonuçları yazın.', 15, 1500],
+            [5, 'Fiyat ve iş modeli', 'Birim maliyeti ve satış fiyatını hesaplayın. İş Modeli Tuvali\'ni doldurun. Kâr marjınız kaç?', 15, 1500],
+            [6, 'İlk satış / ön sipariş', 'Gerçek bir müşteriye satış veya ön sipariş alın (okul içi olabilir). Kaç adet, hangi fiyatla? Kasa kaydını Gelir-Gider sekmesine girin.', 20, 2500],
+            [7, 'Büyüme planı', 'Sonraki 4 haftada müşteri sayınızı nasıl artıracaksınız? Üç somut deneme planlayın ve hedef sayıları yazın.', 10, 1000],
+            [8, 'Pitch hazırlığı', '3 dakikalık sunumunuzu hazırlayın: problem, çözüm, pazar, iş modeli, ekip. Slayt bağlantısını teslim edin ve mentora prova yapın.', 15, 1000]
+        ];
+        const szMyTeam = () => SZ.takim.find(t => Array.isArray(t.uyeler) && t.uyeler.indexOf(grEmail()) >= 0) || null;
+        const szTeamById = id => SZ.takim.find(t => t.id === id) || null;
+        const szAdd = (col, obj) => addDoc(collection(db, SZ_COLS[col]), { ...obj, ...grStamp() });
+        const szPatch = (col, id, patch) => updateDoc(doc(db, SZ_COLS[col], String(id)), patch);
+        const szDel = (col, id) => deleteDoc(doc(db, SZ_COLS[col], String(id)));
+        const szKey = s => String(s || '').trim().toLowerCase();
+
+        function szStats(t) {
+            const onayli = SZ.teslim.filter(x => x.takimId === t.id && x.durum === 'Onaylandı');
+            const puan = onayli.reduce((s, x) => s + (Number(x.puan) || 0), 0);
+            const gelir = onayli.reduce((s, x) => s + (Number(x.gelir) || 0), 0);
+            // Pitch: aynı jüri-ekip için son puan; ekip adı = şirket adı veya takım adı eşleşmesi
+            const adlar = [szKey(t.ad)];
+            const byEtk = {};
+            (GR.puan || []).filter(p => adlar.indexOf(szKey(p.ekip)) >= 0).forEach(p => { (byEtk[p.etkinlik] = byEtk[p.etkinlik] || []).push(Number(p.toplam) || 0); });
+            const ortalamalar = Object.values(byEtk).map(a => a.reduce((s, x) => s + x, 0) / a.length);
+            const pitch = ortalamalar.length ? Math.max.apply(null, ortalamalar) : 0;
+            return { puan, gelir, butce: (Number(t.baslangicButce) || SZ_BASLANGIC_BUTCE) + gelir, pitch, toplam: puan + pitch, teslimSayisi: onayli.length };
+        }
+
+        // ---------- Takım işlemleri ----------
+        window.szTakimKur = async function () {
+            if (!grCan()) return;
+            if (szMyTeam()) { grNotify('Zaten bir şirkettesiniz. Önce ayrılmanız gerekir.', 'warning'); return; }
+            const ad = grVal('sz-k-ad');
+            if (ad.length < 2) { grNotify('Şirket adını yazın.', 'warning'); return; }
+            if (SZ.takim.some(t => szKey(t.ad) === szKey(ad))) { grNotify('Bu isimde bir şirket zaten var.', 'warning'); return; }
+            try {
+                await szAdd('takim', { ad, sektor: grVal('sz-k-sektor'), slogan: grVal('sz-k-slogan'), uyeler: [grEmail()], uyeAdlari: [grUser()], baslangicButce: SZ_BASLANGIC_BUTCE });
+                grNotify('🏢 Şirketiniz kuruldu! Arkadaşlarınız sıralamadan "Katıl" diyebilir.', 'success');
+            } catch (e) { grFail(e, 'şirket kurma'); }
+        };
+        window.szKatil = async function (id) {
+            if (!grCan()) return;
+            if (szMyTeam()) { grNotify('Zaten bir şirkettesiniz.', 'warning'); return; }
+            const t = szTeamById(id); if (!t) return;
+            if ((t.uyeler || []).length >= SZ_MAX_UYE) { grNotify('Bu şirket dolu (en fazla ' + SZ_MAX_UYE + ' kişi).', 'warning'); return; }
+            try {
+                await szPatch('takim', id, { uyeler: (t.uyeler || []).concat([grEmail()]), uyeAdlari: (t.uyeAdlari || []).concat([grUser()]) });
+                grNotify('Şirkete katıldınız.', 'success');
+            } catch (e) { grFail(e, 'katılma'); }
+        };
+        window.szAyril = function () {
+            const t = szMyTeam(); if (!t) return;
+            grConfirm('Şirketten Ayrıl', '"' + t.ad + '" şirketinden ayrılmak istiyor musunuz? Teslimleriniz şirkette kalır.', async () => {
+                const i = t.uyeler.indexOf(grEmail());
+                const uyeler = t.uyeler.slice(), adlar = (t.uyeAdlari || []).slice();
+                uyeler.splice(i, 1); adlar.splice(i, 1);
+                try { await szPatch('takim', t.id, { uyeler, uyeAdlari: adlar }); } catch (e) { grFail(e, 'ayrılma'); }
+            });
+        };
+        window.szTakimSil = function (id) {
+            const t = szTeamById(id);
+            if (!grIsAdmin()) { grNotify('Şirketi yalnızca yönetici silebilir.', 'warning'); return; }
+            grConfirm('Şirketi Sil', '"' + (t ? t.ad : '') + '" şirketi ve sıralamadaki yeri silinecek. Emin misiniz?', async () => {
+                try { await szDel('takim', id); } catch (e) { grFail(e, 'şirket silme'); }
+            });
+        };
+
+        // ---------- Görevler ----------
+        window.szGorevEkle = async function () {
+            if (!grIsAdmin()) { grNotify('Görevleri yalnızca yönetici ekler.', 'warning'); return; }
+            const baslik = grVal('sz-g-baslik');
+            if (!baslik) { grNotify('Görev başlığını yazın.', 'warning'); return; }
+            try {
+                await szAdd('gorev', {
+                    hafta: Math.max(1, parseInt(grVal('sz-g-hafta'), 10) || 1), baslik, aciklama: grVal('sz-g-aciklama'), sonTarih: grVal('sz-g-son'),
+                    maxPuan: Math.max(1, parseInt(grVal('sz-g-puan'), 10) || 10), maxGelir: Math.max(0, parseInt(grVal('sz-g-gelir'), 10) || 0), durum: 'Açık'
+                });
+                ['sz-g-baslik', 'sz-g-aciklama'].forEach(i => { const e = document.getElementById(i); if (e) e.value = ''; });
+                grNotify('📋 Görev yayınlandı.', 'success');
+            } catch (e) { grFail(e, 'görev ekleme'); }
+        };
+        window.szOrnekSezon = function () {
+            if (!grIsAdmin()) return;
+            if (SZ.gorev.length) { grNotify('Zaten görevler var. Örnek sezon yalnızca boş sezona yüklenir.', 'warning'); return; }
+            grConfirm('Örnek Sezonu Yükle', '8 haftalık hazır görev listesi eklenecek (problem keşfinden pitch hazırlığına). Devam edilsin mi?', async () => {
+                try {
+                    for (const g of SZ_ORNEK_SEZON) await szAdd('gorev', { hafta: g[0], baslik: g[1], aciklama: g[2], sonTarih: '', maxPuan: g[3], maxGelir: g[4], durum: g[0] === 1 ? 'Açık' : 'Kapalı' });
+                    grNotify('📦 8 haftalık sezon yüklendi. 1. hafta açık, diğerlerini sırayla açın.', 'success');
+                } catch (e) { grFail(e, 'örnek sezon'); }
+            });
+        };
+        window.szGorevDurum = async function (id, durum) {
+            if (!grIsAdmin()) return;
+            try { await szPatch('gorev', id, { durum }); } catch (e) { grFail(e, 'görev durumu'); }
+        };
+        window.szGorevSil = function (id) {
+            if (!grIsAdmin()) return;
+            grConfirm('Görevi Sil', 'Görev silinecek (teslimler kayıtlı kalır). Emin misiniz?', async () => {
+                try { await szDel('gorev', id); } catch (e) { grFail(e, 'görev silme'); }
+            });
+        };
+        window.szTeslimEt = async function (gorevId) {
+            if (!grCan()) return;
+            const t = szMyTeam(); if (!t) { grNotify('Önce bir şirkete katılın veya kurun.', 'warning'); return; }
+            const g = SZ.gorev.find(x => x.id === gorevId); if (!g || g.durum !== 'Açık') { grNotify('Bu görev kapalı.', 'warning'); return; }
+            const metin = grVal('sz-m-' + gorevId), link = grVal('sz-l-' + gorevId);
+            if (metin.length < 10) { grNotify('Lütfen ne yaptığınızı birkaç cümleyle yazın.', 'warning'); return; }
+            if (link && !/^https?:\/\//i.test(link)) { grNotify('Bağlantı http:// veya https:// ile başlamalı.', 'warning'); return; }
+            const onceki = SZ.teslim.find(x => x.takimId === t.id && x.gorevId === gorevId);
+            try {
+                if (onceki) {
+                    if (onceki.durum === 'Onaylandı') { grNotify('Onaylanmış teslim değiştirilemez.', 'warning'); return; }
+                    await szPatch('teslim', onceki.id, { metin, link, durum: 'Bekliyor', gonderen: grUser(), gonderimTarih: Date.now() });
+                } else {
+                    await szAdd('teslim', { takimId: t.id, takimAd: t.ad, gorevId, gorevBaslik: g.baslik, hafta: g.hafta, metin, link, durum: 'Bekliyor', puan: 0, gelir: 0, yorum: '', gonderen: grUser(), gonderimTarih: Date.now() });
+                }
+                grNotify('📨 Teslim gönderildi, mentor onayını bekliyor.', 'success');
+            } catch (e) { grFail(e, 'teslim'); }
+        };
+        window.szIncele = async function (teslimId, onay) {
+            if (!grIsAdmin()) return;
+            const x = SZ.teslim.find(s => s.id === teslimId); if (!x) return;
+            const g = SZ.gorev.find(s => s.id === x.gorevId);
+            const maxP = g ? Number(g.maxPuan) || 10 : 100, maxG = g ? Number(g.maxGelir) || 0 : 100000;
+            const puan = Math.min(maxP, Math.max(0, parseInt(grVal('sz-rp-' + teslimId), 10) || 0));
+            const gelir = Math.min(maxG, Math.max(0, parseInt(grVal('sz-rg-' + teslimId), 10) || 0));
+            const yorum = grVal('sz-ry-' + teslimId);
+            if (!onay && !yorum) { grNotify('Revize isterken ne düzeltilmesi gerektiğini yazın.', 'warning'); return; }
+            try {
+                await szPatch('teslim', teslimId, onay
+                    ? { durum: 'Onaylandı', puan, gelir, yorum, onaylayan: grUser(), onayTarih: Date.now() }
+                    : { durum: 'Revize', puan: 0, gelir: 0, yorum, onaylayan: grUser(), onayTarih: Date.now() });
+                grNotify(onay ? '✅ Teslim onaylandı.' : '↩️ Revize istendi.', 'success');
+            } catch (e) { grFail(e, 'inceleme'); }
+        };
+
+        // ---------- Render yardımcıları ----------
+        function szKeepInputs(root, fn) {
+            const keep = {};
+            root.querySelectorAll('input[id],textarea[id],select[id]').forEach(e => { if (e.value !== '' && e.value !== e.defaultValue) keep[e.id] = e.value; });
+            const focusId = document.activeElement && root.contains(document.activeElement) ? document.activeElement.id : '';
+            fn();
+            Object.keys(keep).forEach(id => { const e = document.getElementById(id); if (e && e.value === '') e.value = keep[id]; });
+            if (focusId) { const f = document.getElementById(focusId); if (f && f.focus) f.focus(); }
+        }
+        const szRozet = d => d === 'Onaylandı' ? 'ok' : (d === 'Revize' ? 'bad' : 'warn');
+
+        function szRenderSira() {
+            const rows = SZ.takim.map(t => ({ t, s: szStats(t) })).sort((a, b) => b.s.toplam - a.s.toplam || b.s.butce - a.s.butce || String(a.t.ad).localeCompare(String(b.t.ad), 'tr'));
+            const mine = szMyTeam();
+            const box = document.getElementById('sz-sira'); if (!box) return;
+            grSet('sz-s-takim', SZ.takim.length);
+            grSet('sz-s-gorev', SZ.gorev.filter(g => g.durum === 'Açık').length);
+            grSet('sz-s-bekleyen', SZ.teslim.filter(x => x.durum === 'Bekliyor').length);
+            grSet('sz-s-lider', rows.length && rows[0].s.toplam > 0 ? rows[0].t.ad : '-');
+            box.innerHTML = rows.length ? '<table class="gr-table"><thead><tr><th>#</th><th>Şirket</th><th>Sektör</th><th>Üyeler</th><th>Görev Puanı</th><th>Pitch</th><th>Toplam</th><th>Sanal Bütçe</th><th></th></tr></thead><tbody>' +
+                rows.map((r, i) => {
+                    const me = mine && mine.id === r.t.id;
+                    const act = (!mine && (r.t.uyeler || []).length < SZ_MAX_UYE) ? '<button class="gr-mini" onclick="szKatil(\'' + grEsc(r.t.id) + '\')">➕ Katıl</button>' : '';
+                    const del = grIsAdmin() ? ' <button class="gr-mini danger" title="Şirketi sil" onclick="szTakimSil(\'' + grEsc(r.t.id) + '\')">🗑️</button>' : '';
+                    return '<tr class="' + (me ? 'sz-me' : '') + '"><td>' + (i === 0 && r.s.toplam > 0 ? '🥇' : i === 1 && r.s.toplam > 0 ? '🥈' : i === 2 && r.s.toplam > 0 ? '🥉' : (i + 1)) + '</td>' +
+                        '<td><b>' + grEsc(r.t.ad) + '</b>' + (me ? ' <span class="gr-badge ok">Sizin</span>' : '') + (r.t.slogan ? '<br><small>' + grEsc(r.t.slogan) + '</small>' : '') + '</td>' +
+                        '<td>' + grEsc(r.t.sektor) + '</td><td>' + (r.t.uyeler || []).length + '/' + SZ_MAX_UYE + '</td><td>' + r.s.puan + '</td><td>' + (r.s.pitch ? r.s.pitch.toFixed(1) : '-') + '</td>' +
+                        '<td><b>' + (Math.round(r.s.toplam * 10) / 10) + '</b></td><td class="gr-pos">' + grTL(r.s.butce) + '</td><td>' + act + del + '</td></tr>';
+                }).join('') + '</tbody></table>'
+                : '<div class="gr-empty">Henüz şirket yok. İlk mini şirketi siz kurun! 🏢</div>';
+        }
+        function szRenderTakimim() {
+            const box = document.getElementById('sz-takimim'); if (!box) return;
+            const t = szMyTeam();
+            if (!t) {
+                szKeepInputs(box, () => {
+                    box.innerHTML = '<h3 class="gr-title">🏢 Mini Şirketini Kur</h3><div class="gr-grid">' +
+                        '<div><label class="gr-label">Şirket Adı</label><input id="sz-k-ad" class="aero-input" style="width:100%" placeholder="Örn: EcoBox"></div>' +
+                        '<div><label class="gr-label">Sektör</label><select id="sz-k-sektor" class="aero-input" style="width:100%"><option>Ürün</option><option>Hizmet</option><option>Teknoloji</option><option>Gıda</option><option>Eğitim</option><option>Sosyal Girişim</option><option>Diğer</option></select></div>' +
+                        '<div class="gr-span2"><label class="gr-label">Slogan / tek cümlelik fikir</label><input id="sz-k-slogan" class="aero-input" style="width:100%" placeholder="Ne yapıyorsunuz, kim için?"></div></div>' +
+                        '<button class="aero-btn btn-green" onclick="szTakimKur()">🏢 Şirketi Kur</button>' +
+                        '<p class="gr-hint">Sanal bütçeniz ' + grTL(SZ_BASLANGIC_BUTCE) + ' ile başlar. Bir şirket en fazla ' + SZ_MAX_UYE + ' kişidir. Hazır bir şirkete katılmak için yukarıdaki sıralamadan "Katıl"a basın.</p>';
+                });
+                return;
+            }
+            const s = szStats(t);
+            box.innerHTML = '<h3 class="gr-title">🏢 Şirketim: ' + grEsc(t.ad) + '</h3>' +
+                '<p style="margin:0 0 6px">' + (t.slogan ? '<i>“' + grEsc(t.slogan) + '”</i> · ' : '') + '<span class="gr-badge">' + grEsc(t.sektor) + '</span></p>' +
+                '<p style="margin:0 0 6px">👥 ' + (t.uyeAdlari || []).map(grEsc).join(', ') + '</p>' +
+                '<p style="margin:0 0 10px">Puan <b>' + s.puan + '</b> · Pitch <b>' + (s.pitch ? s.pitch.toFixed(1) : '-') + '</b> · Sanal bütçe <b class="gr-pos">' + grTL(s.butce) + '</b> · Onaylı teslim <b>' + s.teslimSayisi + '</b></p>' +
+                '<button class="gr-mini" onclick="openTab(\'tab-gr-tuval\')">🧩 İş Modeli Tuvalim</button> <button class="gr-mini danger" onclick="szAyril()">Şirketten ayrıl</button>';
+        }
+        function szRenderGorevler() {
+            const box = document.getElementById('sz-gorevler'); if (!box) return;
+            const t = szMyTeam();
+            const list = SZ.gorev.slice().sort((a, b) => (a.hafta - b.hafta) || (a.createdAt - b.createdAt));
+            szKeepInputs(box, () => {
+                box.innerHTML = list.length ? list.map(g => {
+                    const x = t ? SZ.teslim.find(s => s.takimId === t.id && s.gorevId === g.id) : null;
+                    const acik = g.durum === 'Açık';
+                    let alt = '';
+                    if (t && x) {
+                        alt += '<div class="gr-row"><span class="gr-badge ' + szRozet(x.durum) + '">Teslim: ' + grEsc(x.durum) + '</span>' + (x.durum === 'Onaylandı' ? '<span class="gr-badge ok">+' + x.puan + ' puan · +' + grTL(x.gelir) + '</span>' : '') + '</div>';
+                        if (x.yorum) alt += '<p><b>Mentor notu:</b> ' + grEsc(x.yorum) + '</p>';
+                    }
+                    if (t && acik && (!x || x.durum !== 'Onaylandı')) {
+                        alt += '<textarea id="sz-m-' + grEsc(g.id) + '" class="aero-input" rows="3" style="width:100%" placeholder="Ne yaptınız, ne öğrendiniz?">' + (x ? grEsc(x.metin) : '') + '</textarea>' +
+                            '<input id="sz-l-' + grEsc(g.id) + '" class="aero-input" style="width:100%" placeholder="Kanıt bağlantısı (isteğe bağlı, https://...)" value="' + (x ? grEsc(x.link || '') : '') + '">' +
+                            '<div><button class="aero-btn btn-green" onclick="szTeslimEt(\'' + grEsc(g.id) + '\')">' + (x ? '🔁 Teslimi Güncelle' : '📨 Teslim Et') + '</button></div>';
+                    } else if (!t) alt += '<p class="gr-hint">Teslim için bir şirket kurun veya katılın.</p>';
+                    const adm = grIsAdmin() ? '<div class="gr-row">' + (acik ? '<button class="gr-mini" onclick="szGorevDurum(\'' + grEsc(g.id) + '\',\'Kapalı\')">🔒 Kapat</button>' : '<button class="gr-mini" onclick="szGorevDurum(\'' + grEsc(g.id) + '\',\'Açık\')">🔓 Aç</button>') + '<button class="gr-mini danger" onclick="szGorevSil(\'' + grEsc(g.id) + '\')">🗑️</button></div>' : '';
+                    return '<div class="sz-task ' + (acik ? '' : 'kapali') + '"><div class="gr-row" style="justify-content:space-between"><span class="gr-badge">Hafta ' + grEsc(g.hafta) + '</span><span class="gr-badge ' + (acik ? 'ok' : '') + '">' + (acik ? 'Açık' : 'Kapalı') + '</span></div>' +
+                        '<h4>' + grEsc(g.baslik) + '</h4><p>' + grEsc(g.aciklama) + '</p>' +
+                        '<div class="gr-meta">🎁 En fazla ' + grEsc(g.maxPuan) + ' puan · ' + grTL(g.maxGelir) + ' sanal gelir' + (g.sonTarih ? ' · ⏰ Son tarih: ' + grEsc(g.sonTarih) : '') + '</div>' + alt + adm + '</div>';
+                }).join('') : '<div class="gr-empty">Henüz görev yok.' + (grIsAdmin() ? ' "Örnek 8 Haftalık Sezonu Yükle" ile hızlıca başlayabilirsiniz.' : ' Mentorlar görevleri yayınlayınca burada görünür.') + '</div>';
+            });
+        }
+        function szRenderIncele() {
+            const adm = document.getElementById('sz-admin-gorev'); if (adm) adm.style.display = grIsAdmin() ? '' : 'none';
+            const box = document.getElementById('sz-inceleme'); if (!box || !grIsAdmin()) return;
+            const q = SZ.teslim.filter(x => x.durum === 'Bekliyor').sort((a, b) => (a.gonderimTarih || 0) - (b.gonderimTarih || 0));
+            szKeepInputs(box, () => {
+                box.innerHTML = q.length ? q.map(x => {
+                    const g = SZ.gorev.find(s => s.id === x.gorevId);
+                    const mp = g ? g.maxPuan : 10, mg = g ? g.maxGelir : 1000;
+                    return '<div class="sz-task"><h4>' + grEsc(x.takimAd) + ' · Hafta ' + grEsc(x.hafta) + ': ' + grEsc(x.gorevBaslik) + '</h4>' +
+                        '<p>' + grEsc(x.metin) + '</p>' + (x.link ? '<p><a href="' + grEsc(x.link) + '" target="_blank" rel="noopener noreferrer">🔗 Kanıt bağlantısı</a></p>' : '') +
+                        '<div class="gr-meta">Gönderen: ' + grEsc(x.gonderen) + '</div>' +
+                        '<div class="gr-grid"><div><label class="gr-label">Puan (0-' + grEsc(mp) + ')</label><input id="sz-rp-' + grEsc(x.id) + '" type="number" min="0" max="' + grEsc(mp) + '" class="aero-input" style="width:100%" value="' + grEsc(mp) + '"></div>' +
+                        '<div><label class="gr-label">Sanal gelir (0-' + grEsc(mg) + ' ₺)</label><input id="sz-rg-' + grEsc(x.id) + '" type="number" min="0" max="' + grEsc(mg) + '" step="50" class="aero-input" style="width:100%" value="' + grEsc(mg) + '"></div>' +
+                        '<div class="gr-span2"><label class="gr-label">Mentor notu (revizede zorunlu)</label><input id="sz-ry-' + grEsc(x.id) + '" class="aero-input" style="width:100%"></div></div>' +
+                        '<div class="gr-row"><button class="aero-btn btn-green" onclick="szIncele(\'' + grEsc(x.id) + '\', true)">✅ Onayla</button><button class="aero-btn" onclick="szIncele(\'' + grEsc(x.id) + '\', false)">↩️ Revize İste</button></div></div>';
+                }).join('') : '<div class="gr-empty">Onay bekleyen teslim yok. 🎉</div>';
+            });
+        }
+
+        // ---------- İş Modeli Tuvali ----------
+        let szTuvalSecili = '', szTuvalKirli = false, szTuvalYuklenen = '';
+        function szCanEditTuval(id) { const t = szTeamById(id); return !!t && (grIsAdmin() || (t.uyeler || []).indexOf(grEmail()) >= 0); }
+        window.szTuvalSec = function () { szTuvalSecili = grVal('sz-t-sec'); szTuvalKirli = false; szRenderTuval(true); };
+        window.szTuvalKaydet = async function () {
+            if (!grCan()) return;
+            const id = szTuvalSecili; if (!id || !szCanEditTuval(id)) { grNotify('Bu tuvali düzenleme yetkiniz yok.', 'warning'); return; }
+            const alanlar = {};
+            SZ_KUTULAR.forEach(k => { alanlar[k[0]] = grVal('sz-t-' + k[0]).slice(0, 1500); });
+            try {
+                await setDoc(doc(db, SZ_COLS.tuval, id), { takimId: id, alanlar, guncelleyen: grUser(), guncelleyenEmail: grEmail(), guncelleme: Date.now(), byEmail: grEmail() }, { merge: true });
+                szTuvalKirli = false;
+                grNotify('🧩 Tuval kaydedildi.', 'success');
+            } catch (e) { grFail(e, 'tuval'); }
+        };
+        window.szYorumEkle = async function () {
+            if (!grCan()) return;
+            const id = szTuvalSecili; if (!id) return;
+            const metin = grVal('sz-t-yorum');
+            if (metin.length < 3) { grNotify('Yorumunuzu yazın.', 'warning'); return; }
+            try {
+                await szAdd('yorum', { takimId: id, metin: metin.slice(0, 1000), rol: grIsAdmin() ? 'Mentor' : 'Üye' });
+                const e = document.getElementById('sz-t-yorum'); if (e) e.value = '';
+            } catch (e) { grFail(e, 'yorum'); }
+        };
+        window.szYorumSil = function (id) {
+            const y = SZ.yorum.find(s => s.id === id);
+            if (!y || !(grIsAdmin() || y.byEmail === grEmail())) return;
+            grConfirm('Yorumu Sil', 'Yorum silinecek.', async () => { try { await szDel('yorum', id); } catch (e) { grFail(e, 'yorum silme'); } });
+        };
+        function szRenderTuval(force) {
+            const sel = document.getElementById('sz-t-sec'); if (!sel) return;
+            const mine = szMyTeam();
+            const teams = SZ.takim.slice().sort((a, b) => String(a.ad).localeCompare(String(b.ad), 'tr'));
+            if (!szTuvalSecili || !teams.some(t => t.id === szTuvalSecili)) szTuvalSecili = mine ? mine.id : (teams[0] ? teams[0].id : '');
+            sel.innerHTML = teams.map(t => '<option value="' + grEsc(t.id) + '"' + (t.id === szTuvalSecili ? ' selected' : '') + '>' + grEsc(t.ad) + (mine && mine.id === t.id ? ' (sizin)' : '') + '</option>').join('') || '<option value="">Henüz şirket yok</option>';
+            const boxes = document.getElementById('sz-t-kutular'); if (!boxes) return;
+            const id = szTuvalSecili, doc_ = SZ.tuval.find(x => x.id === id) || SZ.tuval.find(x => x.takimId === id);
+            const alanlar = (doc_ && doc_.alanlar) || {};
+            const edit = szCanEditTuval(id);
+            // Kullanıcı yazarken uzaktan gelen güncelleme yazdıklarını silmesin
+            const edKey = id + ':' + edit;
+            if (force || !szTuvalKirli || szTuvalYuklenen !== edKey) {
+                boxes.innerHTML = id ? SZ_KUTULAR.map(k => '<div class="gr-box' + (alanlar[k[0]] ? ' done' : '') + '"><h4>' + k[1] + ' ' + k[2] + '</h4><small>' + k[3] + '</small>' +
+                    '<textarea id="sz-t-' + k[0] + '" class="aero-input" maxlength="1500" ' + (edit ? 'oninput="szTuvalKirli_()"' : 'readonly') + '>' + grEsc(alanlar[k[0]] || '') + '</textarea></div>').join('')
+                    : '<div class="gr-empty gr-card glass" style="grid-column:1/-1">Önce bir şirket kurulmalı.</div>';
+                szTuvalYuklenen = edKey; szTuvalKirli = false;
+            }
+            const dolu = SZ_KUTULAR.filter(k => String(alanlar[k[0]] || '').trim()).length;
+            grSet('sz-t-yuzde', '%' + Math.round(dolu / SZ_KUTULAR.length * 100) + ' dolu');
+            grSet('sz-t-bilgi', doc_ && doc_.guncelleme ? 'Son güncelleme: ' + new Date(doc_.guncelleme).toLocaleString('tr-TR') + ' · ' + (doc_.guncelleyen || '') : (id ? 'Henüz kaydedilmedi.' : ''));
+            const kb = document.getElementById('sz-t-kaydet'); if (kb) kb.style.display = edit ? '' : 'none';
+            const yb = document.getElementById('sz-t-yorumlar');
+            const yl = SZ.yorum.filter(y => y.takimId === id).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            if (yb) yb.innerHTML = yl.length ? yl.map(y => '<div class="sz-comment"><div class="gr-meta">' + (y.rol === 'Mentor' ? '🎓 Mentor' : '👤 Üye') + ' · ' + grEsc(y.by) + ' · ' + new Date(y.createdAt || Date.now()).toLocaleString('tr-TR') +
+                ((grIsAdmin() || y.byEmail === grEmail()) ? ' <button class="gr-mini danger" onclick="szYorumSil(\'' + grEsc(y.id) + '\')">🗑️</button>' : '') + '</div><div>' + grEsc(y.metin) + '</div></div>').join('')
+                : '<div class="gr-empty">Henüz yorum yok.</div>';
+        }
+        window.szTuvalKirli_ = function () { szTuvalKirli = true; };
+
+        function szRender() {
+            try { szRenderSira(); szRenderTakimim(); szRenderIncele(); szRenderGorevler(); szRenderTuval(false); } catch (e) { console.error('SZ render', e); }
+        }
+        window.szRender = szRender;
+        window.szMyTeam = szMyTeam; window.szCanEditTuval = szCanEditTuval;
+        // Rol (yönetici/üye) giriş sonrası belli olduğundan, sekme açılınca yeniden çiz
+        (function () { const ot = window.openTab; if (typeof ot === 'function') window.openTab = function (id) { const r = ot.apply(this, arguments); if (id === 'tab-gr-sezon' || id === 'tab-gr-tuval') szRender(); return r; }; })();
+        // Pitch puanları değişince sıralama güncellensin
+        (function () { const eski = window.grRender; window.grRender = function (k) { eski(k); if (k === 'puan') szRender(); }; })();
+        Object.keys(SZ_COLS).forEach(key => {
+            onSnapshot(collection(db, SZ_COLS[key]), snap => {
+                SZ[key] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                szRender();
+            }, err => console.error('Firestore ' + SZ_COLS[key] + ' hatası:', err));
         });
 
         // Realtime Listener: Bokashi

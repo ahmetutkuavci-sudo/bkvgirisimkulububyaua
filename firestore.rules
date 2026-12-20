@@ -21,6 +21,12 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/users/$(me())).data.role != 'guest';
     }
 
+    // Kullanıcı verilen şirketin üyesi mi?
+    function inTeam(teamId) {
+      return exists(/databases/$(database)/documents/gr_takimlar/$(teamId))
+        && get(/databases/$(database)/documents/gr_takimlar/$(teamId)).data.uyeler.hasAny([me()]);
+    }
+
     // ---- Girişim modülleri (gr_ önekli koleksiyonlar) ----
     // Okuma: giriş yapan herkes. Yazma: yalnızca misafir olmayanlar.
     // Silme: yönetici veya kaydı oluşturan. Puanlar: yalnızca puanı veren veya yönetici değiştirir.
@@ -52,6 +58,44 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create: if isMember() && request.resource.data.byEmail == me();
       allow update: if isAdmin() || (isMember() && resource.data.byEmail == me());
+      allow delete: if isAdmin() || (isMember() && resource.data.byEmail == me());
+    }
+
+    // ---- Girişim Sezonu: şirketler, görevler, teslimler, iş modeli tuvali, yorumlar ----
+    match /gr_takimlar/{id} {
+      allow read: if signedIn();
+      allow create: if isMember() && request.resource.data.byEmail == me();
+      allow update: if isMember();
+      allow delete: if isAdmin();
+    }
+    // Görevleri yalnızca yönetici (mentor) yönetir
+    match /gr_gorevler/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    // Teslim: üye kendi teslimini oluşturur/günceller ama puan ve geliri yalnızca yönetici verir
+    match /gr_teslim/{id} {
+      allow read: if signedIn();
+      allow create: if isMember() && request.resource.data.byEmail == me()
+                    && inTeam(request.resource.data.takimId)
+                    && request.resource.data.puan == 0 && request.resource.data.gelir == 0
+                    && request.resource.data.durum == 'Bekliyor';
+      allow update: if isAdmin()
+                    || (isMember() && inTeam(resource.data.takimId) && resource.data.durum != 'Onaylandı'
+                        && request.resource.data.puan == resource.data.puan
+                        && request.resource.data.gelir == resource.data.gelir
+                        && request.resource.data.durum == 'Bekliyor');
+      allow delete: if isAdmin();
+    }
+    match /gr_tuval/{id} {
+      allow read: if signedIn();
+      allow create, update: if isMember();
+      allow delete: if isAdmin();
+    }
+    match /gr_yorum/{id} {
+      allow read: if signedIn();
+      allow create: if isMember() && request.resource.data.byEmail == me();
+      allow update: if false;
       allow delete: if isAdmin() || (isMember() && resource.data.byEmail == me());
     }
 
@@ -96,10 +140,10 @@ service cloud.firestore {
 
     // Diğer tüm koleksiyonlar: giriş yapmış kullanıcılar (ilk aşama; sonra koleksiyon koleksiyon sıkılaştırılabilir)
     match /{col}/{docId} {
-      allow read, write: if signedIn() && !(col in ['users', 'user_secrets', 'system_settings', 'attendance', 'device_logs', 'gr_fikirler', 'gr_kasa', 'gr_urunler', 'gr_pitch', 'gr_puan']);
+      allow read, write: if signedIn() && !(col in ['users', 'user_secrets', 'system_settings', 'attendance', 'device_logs', 'gr_fikirler', 'gr_kasa', 'gr_urunler', 'gr_pitch', 'gr_puan', 'gr_takimlar', 'gr_gorevler', 'gr_teslim', 'gr_tuval', 'gr_yorum']);
     }
     match /{col}/{docId}/{sub=**} {
-      allow read, write: if signedIn() && !(col in ['users', 'user_secrets', 'system_settings', 'attendance', 'device_logs', 'gr_fikirler', 'gr_kasa', 'gr_urunler', 'gr_pitch', 'gr_puan']);
+      allow read, write: if signedIn() && !(col in ['users', 'user_secrets', 'system_settings', 'attendance', 'device_logs', 'gr_fikirler', 'gr_kasa', 'gr_urunler', 'gr_pitch', 'gr_puan', 'gr_takimlar', 'gr_gorevler', 'gr_teslim', 'gr_tuval', 'gr_yorum']);
     }
   }
 }

@@ -3,8 +3,11 @@
 Sürdürülebilir Tarım Kulübü panelinin şablonundan uyarlanmıştır. Ortak modüller (giriş ve roller, görev, not, yoklama, öğrenci talepleri, mesajlar, belgeler, tablo-grafik, barkod/satış, Eagle Ai) korunmuş; tarım modülleri (Bokashi, Üretim, Tohum Bankası, Hava Durumu) menüden çıkarılmıştır.
 
 ## Yeni girişim modülleri
+> Firestore kurallarını (`firestore.rules`) her güncellemede Firebase Console → Rules sekmesine yeniden yapıştırıp Publish edin; sezon modülü yeni koleksiyonlar kullanır.
 | Sekme | Ne yapar | Firestore koleksiyonu |
 |---|---|---|
+| 🏁 Sezon & Sıralama | Mini şirketler, haftalık görevler, mentor onayı, sanal bütçe, canlı sıralama (Pitch puanıyla birleşir) | `gr_takimlar`, `gr_gorevler`, `gr_teslim` |
+| 🧩 İş Modeli Tuvali | Her şirket için 9 kutu ve mentor yorumları | `gr_tuval`, `gr_yorum` |
 | 💡 Fikir Bankası | Fikir/proje ekleme, oylama, durum takibi (Fikir → Doğrulama → Prototip → Pazarda) | `gr_fikirler` |
 | 💰 Gelir-Gider | Kasa, aylık özet, CSV dışa aktarma | `gr_kasa` |
 | 📦 Ürün & Stok | Maliyet, fiyat, kâr marjı, stok uyarısı; "1 Sat" geliri kasaya yazar | `gr_urunler` |
